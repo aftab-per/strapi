@@ -1,0 +1,41 @@
+# Editors
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Strapi build/cache
+app/.cache/
+app/.tmp/
+app/build/
+app/dist/
+
+# Env files (keep example)
+.env
+.env.*
+!.env.example
+
+# Logs
+logs
+*.log
+*.pid
+*.seed
+*.pid.lock
+
+# Docker local artifacts (not required, kept minimal)
+.docker/
+docker-data/
+
+# Keep snapshots tracked (do NOT ignore)
+# snapshots/
+
+# Local backups of code restores
+backup/

@@ -1,0 +1,48 @@
+{
+  "kind": "collectionType",
+  "collectionName": "relations_lives",
+  "info": {
+    "singularName": "relations-live",
+    "pluralName": "relations-lives",
+    "displayName": "Relations Live"
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "name": { "type": "string" },
+    "selfOne": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::relations-live.relations-live"
+    },
+    "selfMany": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::relations-live.relations-live"
+    },
+    "oneToOneBasic": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::basic-live.basic-live"
+    },
+    "oneToManyBasics": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::basic-live.basic-live"
+    },
+    "manyToOneBasic": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::basic-live.basic-live"
+    },
+    "manyToManyBasics": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::basic-live.basic-live"
+    },
+    "morphToOne": { "type": "relation", "relation": "morphToOne" },
+    "morphOne": { "type": "relation", "relation": "morphOne", "target": "plugin::upload.file" },
+    "morphMany": { "type": "relation", "relation": "morphMany", "target": "plugin::upload.file" },
+    "simpleInfo": { "type": "component", "repeatable": false, "component": "shared.simple-info" },
+    "content": { "type": "dynamiczone", "components": ["shared.simple-info", "shared.image-block"] }
+  }
+}

@@ -1,0 +1,71 @@
+services:
+  strapi:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: strapi-v4
+    stdin_open: true
+    tty: true
+    depends_on:
+      - postgres
+      - mariadb
+    ports:
+      - '1337:1337'
+    environment:
+      - NODE_ENV=development
+      - CHOKIDAR_USEPOLLING=true
+      - HOST=0.0.0.0
+      - PORT=1337
+      - APP_KEYS=${APP_KEYS:-devKeyA,devKeyB,devKeyC,devKeyD}
+      - ADMIN_JWT_SECRET=${ADMIN_JWT_SECRET:-dev-admin-jwt-secret}
+      - API_TOKEN_SALT=${API_TOKEN_SALT:-dev-api-token-salt}
+      - TRANSFER_TOKEN_SALT=${TRANSFER_TOKEN_SALT:-dev-transfer-token-salt}
+      - DB_CLIENT=${DB_CLIENT:-sqlite}
+      - DATABASE_HOST=${DATABASE_HOST:-postgres}
+      - DATABASE_PORT=${DATABASE_PORT:-5432}
+      - DATABASE_NAME=${DATABASE_NAME:-strapi}
+      - DATABASE_USERNAME=${DATABASE_USERNAME:-strapi}
+      - DATABASE_PASSWORD=${DATABASE_PASSWORD:-strapi}
+      - DATABASE_SSL=${DATABASE_SSL:-false}
+      - SQLITE_FILENAME=${SQLITE_FILENAME:-.tmp/data.db}
+    working_dir: /srv/app
+    volumes:
+      - ./app:/srv/app
+      - ./snapshots:/snapshots
+    command: bash -lc "tail -f /dev/null"
+
+  postgres:
+    image: postgres:16
+    container_name: strapi-postgres
+    environment:
+      - POSTGRES_USER=${DATABASE_USERNAME:-strapi}
+      - POSTGRES_PASSWORD=${DATABASE_PASSWORD:-strapi}
+      - POSTGRES_DB=${DATABASE_NAME:-strapi}
+    ports:
+      - '55432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  mariadb:
+    build:
+      context: .
+      dockerfile: Dockerfile.mariadb
+    container_name: strapi-mariadb
+    environment:
+      - MARIADB_ROOT_PASSWORD=${DATABASE_PASSWORD:-strapi}
+      - MARIADB_DATABASE=${DATABASE_NAME:-strapi}
+      - MARIADB_USER=${DATABASE_USERNAME:-strapi}
+      - MARIADB_PASSWORD=${DATABASE_PASSWORD:-strapi}
+    ports:
+      - '33306:3306'
+    volumes:
+      - mariadbdata:/var/lib/mysql
+    healthcheck:
+      test: ['CMD-SHELL', 'mysqladmin ping -h localhost']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:
+  mariadbdata:
