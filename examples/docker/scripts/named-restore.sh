@@ -27,11 +27,17 @@ case "$DB_CLIENT" in
   postgres)
     FILE="snapshots/$DB_CLIENT/$NAME.sql.gz"
     [ -f "$FILE" ] || { echo "Snapshot not found: $FILE"; exit 1; }
+    DB_NAME="${DATABASE_NAME:-strapi}"
+    DB_USER="${DATABASE_USERNAME:-strapi}"
+    # Terminate all connections to the database before dropping
+    docker compose exec -T postgres psql -U "$DB_USER" -d postgres -c "SELECT pg_terminate_backend(pg_stat_activity.pid) FROM pg_stat_activity WHERE pg_stat_activity.datname = '$DB_NAME' AND pid <> pg_backend_pid();" > /dev/null 2>&1 || true
+    # Wait a moment for connections to close
+    sleep 1
     # Drop and recreate the database
-    docker compose exec -T postgres psql -U "${DATABASE_USERNAME:-strapi}" -d postgres -c "DROP DATABASE IF EXISTS ${DATABASE_NAME:-strapi};" > /dev/null 2>&1 || true
-    docker compose exec -T postgres psql -U "${DATABASE_USERNAME:-strapi}" -d postgres -c "CREATE DATABASE ${DATABASE_NAME:-strapi};" > /dev/null 2>&1 || true
-    # Restore from snapshot
-    gzip -dc "$FILE" | docker compose exec -T postgres psql -U "${DATABASE_USERNAME:-strapi}" -d "${DATABASE_NAME:-strapi}" > /dev/null
+    docker compose exec -T postgres psql -U "$DB_USER" -d postgres -c "DROP DATABASE IF EXISTS $DB_NAME;" > /dev/null 2>&1 || true
+    docker compose exec -T postgres psql -U "$DB_USER" -d postgres -c "CREATE DATABASE $DB_NAME;" > /dev/null 2>&1 || true
+    # Restore from snapshot (the dump should include DROP/CREATE if made with --clean, but continue on error just in case)
+    gzip -dc "$FILE" | docker compose exec -T postgres psql -U "$DB_USER" -d "$DB_NAME" -v ON_ERROR_STOP=0 2>&1 | grep -v "^ERROR:" || true
     echo "Restored $NAME snapshot from $FILE" ;;
   mysql|mariadb)
     FILE="snapshots/$DB_CLIENT/$NAME.sql.gz"

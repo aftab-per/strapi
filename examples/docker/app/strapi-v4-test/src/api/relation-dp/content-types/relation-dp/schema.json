@@ -1,10 +1,10 @@
 {
   "kind": "collectionType",
-  "collectionName": "relations_drafts",
+  "collectionName": "relation_dps",
   "info": {
-    "singularName": "relations-draft",
-    "pluralName": "relations-drafts",
-    "displayName": "Relations Draft"
+    "singularName": "relation-dp",
+    "pluralName": "relation-dps",
+    "displayName": "Relations DP"
   },
   "options": { "draftAndPublish": true },
   "attributes": {
@@ -12,32 +12,32 @@
     "selfOne": {
       "type": "relation",
       "relation": "oneToOne",
-      "target": "api::relations-draft.relations-draft"
+      "target": "api::relation-dp.relation-dp"
     },
     "selfMany": {
       "type": "relation",
       "relation": "oneToMany",
-      "target": "api::relations-draft.relations-draft"
+      "target": "api::relation-dp.relation-dp"
     },
     "oneToOneBasic": {
       "type": "relation",
       "relation": "oneToOne",
-      "target": "api::basic-draft.basic-draft"
+      "target": "api::basic-dp.basic-dp"
     },
     "oneToManyBasics": {
       "type": "relation",
       "relation": "oneToMany",
-      "target": "api::basic-draft.basic-draft"
+      "target": "api::basic-dp.basic-dp"
     },
     "manyToOneBasic": {
       "type": "relation",
       "relation": "manyToOne",
-      "target": "api::basic-draft.basic-draft"
+      "target": "api::basic-dp.basic-dp"
     },
     "manyToManyBasics": {
       "type": "relation",
       "relation": "manyToMany",
-      "target": "api::basic-draft.basic-draft"
+      "target": "api::basic-dp.basic-dp"
     },
     "morphToOne": { "type": "relation", "relation": "morphToOne" },
     "morphOne": { "type": "relation", "relation": "morphOne", "target": "plugin::upload.file" },

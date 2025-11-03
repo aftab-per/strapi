@@ -1,43 +1,48 @@
 {
   "kind": "collectionType",
-  "collectionName": "relations_lives",
+  "collectionName": "relation_i18ns",
   "info": {
-    "singularName": "relations-live",
-    "pluralName": "relations-lives",
-    "displayName": "Relations Live"
+    "singularName": "relation-i18n",
+    "pluralName": "relation-i18ns",
+    "displayName": "Relations i18n"
   },
   "options": { "draftAndPublish": false },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
   "attributes": {
     "name": { "type": "string" },
     "selfOne": {
       "type": "relation",
       "relation": "oneToOne",
-      "target": "api::relations-live.relations-live"
+      "target": "api::relation-i18n.relation-i18n"
     },
     "selfMany": {
       "type": "relation",
       "relation": "oneToMany",
-      "target": "api::relations-live.relations-live"
+      "target": "api::relation-i18n.relation-i18n"
     },
     "oneToOneBasic": {
       "type": "relation",
       "relation": "oneToOne",
-      "target": "api::basic-live.basic-live"
+      "target": "api::basic-i18n.basic-i18n"
     },
     "oneToManyBasics": {
       "type": "relation",
       "relation": "oneToMany",
-      "target": "api::basic-live.basic-live"
+      "target": "api::basic-i18n.basic-i18n"
     },
     "manyToOneBasic": {
       "type": "relation",
       "relation": "manyToOne",
-      "target": "api::basic-live.basic-live"
+      "target": "api::basic-i18n.basic-i18n"
     },
     "manyToManyBasics": {
       "type": "relation",
       "relation": "manyToMany",
-      "target": "api::basic-live.basic-live"
+      "target": "api::basic-i18n.basic-i18n"
     },
     "morphToOne": { "type": "relation", "relation": "morphToOne" },
     "morphOne": { "type": "relation", "relation": "morphOne", "target": "plugin::upload.file" },

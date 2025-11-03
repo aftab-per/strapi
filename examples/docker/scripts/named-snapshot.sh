@@ -18,7 +18,10 @@ case "$DB_CLIENT" in
     echo "Saved $NAME snapshot -> $DEST" ;;
   postgres)
     DEST="snapshots/$DB_CLIENT/$NAME.sql.gz"
-    docker compose exec -T postgres pg_dump -U "${DATABASE_USERNAME:-strapi}" "${DATABASE_NAME:-strapi}" | \
+    DB_NAME="${DATABASE_NAME:-strapi}"
+    DB_USER="${DATABASE_USERNAME:-strapi}"
+    # Use --clean to include DROP statements, --if-exists to avoid errors if objects don't exist
+    docker compose exec -T postgres pg_dump -U "$DB_USER" --clean --if-exists "$DB_NAME" | \
       gzip > "$DEST"
     echo "Saved $NAME snapshot -> $DEST" ;;
   mysql|mariadb)

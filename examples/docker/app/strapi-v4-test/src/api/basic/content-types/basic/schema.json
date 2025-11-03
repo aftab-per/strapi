@@ -1,10 +1,10 @@
 {
   "kind": "collectionType",
-  "collectionName": "basic_lives",
+  "collectionName": "basics",
   "info": {
-    "singularName": "basic-live",
-    "pluralName": "basic-lives",
-    "displayName": "Basic Live"
+    "singularName": "basic",
+    "pluralName": "basics",
+    "displayName": "Basic"
   },
   "options": { "draftAndPublish": false },
   "attributes": {
